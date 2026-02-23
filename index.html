@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolo Pele Livre - Saúde da Pele e Confiança</title>
+    
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '26421847487434015');
+      fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=26421847487434015&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --verde: #2d7a4a;
+            --dourado: #d4a574;
+            --branco: #ffffff;
+            --cinza-claro: #f8f8f8;
+            --cinza-escuro: #333333;
+            --cinza-medio: #666666;
+            --verde-claro: #e8f5f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--cinza-escuro);
+            line-height: 1.6;
+            background-color: var(--branco);
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            background-color: var(--branco);
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--verde);
+        }
+
+        nav a {
+            color: var(--cinza-escuro);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--verde);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, var(--verde-claro) 0%, var(--branco) 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            color: var(--verde);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .hero .subheadline {
+            font-size: 1.3rem;
+            color: var(--cinza-medio);
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .hero-bullets {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            text-align: left;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .bullet {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .bullet::before {
+            content: "✓";
+            color: var(--dourado);
+            font-weight: bold;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .bullet-text {
+            color: var(--cinza-escuro);
+            font-size: 1rem;
+        }
+
+        .cta-primary {
+            background-color: var(--verde);
+            color: var(--branco);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            box-shadow: 0 4px 12px rgba(45, 122, 74, 0.3);
+        }
+
+        .cta-primary:hover {
+            background-color: #1f5a35;
+            transform: translateY(-2px);
+        }
+
+        .cta-primary.buy-button {
+            background-color: var(--verde);
+        }
+
+        .cta-microcopy {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--cinza-medio);
+            margin-top: 0.5rem;
+        }
+
+        /* SECTION STYLING */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            color: var(--verde);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        section h3 {
+            font-size: 1.3rem;
+            color: var(--verde);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        /* IDENTIFICAÇÃO SECTION */
+        .identificacao {
+            background-color: var(--cinza-claro);
+        }
+
+        .checklist {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background-color: var(--branco);
+            border-radius: 8px;
+            border-left: 4px solid var(--dourado);
+        }
+
+        .checklist-item::before {
+            content: "□";
+            color: var(--verde);
+            font-weight: bold;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .checklist-text {
+            color: var(--cinza-escuro);
+            font-size: 0.95rem;
+        }
+
+        /* O QUE É O PROTOCOLO */
+        .protocolo-content {
+            background-color: var(--verde-claro);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .protocolo-content ul {
+            list-style: none;
+            margin-left: 1rem;
+        }
+
+        .protocolo-content li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--cinza-escuro);
+        }
+
+        .protocolo-content li::before {
+            content: "•";
+            color: var(--dourado);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .aviso {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: #856404;
+        }
+
+        /* COMO FUNCIONA */
+        .passos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .passo {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--cinza-claro);
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .passo:hover {
+            transform: translateY(-5px);
+        }
+
+        .passo-numero {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background-color: var(--dourado);
+            color: var(--branco);
+            border-radius: 50%;
+            line-height: 50px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .passo h4 {
+            color: var(--verde);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .passo p {
+            color: var(--cinza-medio);
+            font-size: 0.95rem;
+        }
+
+        /* BENEFÍCIOS */
+        .beneficios {
+            background-color: var(--branco);
+        }
+
+        .cards-beneficios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card-beneficio {
+            background-color: var(--cinza-claro);
+            padding: 2rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--verde);
+            text-align: center;
+            transition: box-shadow 0.3s;
+        }
+
+        .card-beneficio:hover {
+            box-shadow: 0 8px 20px rgba(45, 122, 74, 0.15);
+        }
+
+        .card-beneficio-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-beneficio h4 {
+            color: var(--verde);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .card-beneficio p {
+            color: var(--cinza-medio);
+            font-size: 0.95rem;
+        }
+
+        /* TRANSFORMAÇÕES */
+        .transformacoes {
+            background-color: var(--cinza-claro);
+        }
+
+        .casos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .caso {
+            background-color: var(--branco);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .caso-imagens {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .caso-imagem {
+            width: 100%;
+            height: 200px;
+            background-color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            color: var(--cinza-medio);
+            text-align: center;
+            position: relative;
+        }
+
+        .caso-imagem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .caso-label {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--verde);
+            color: var(--branco);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        .caso-label.depois {
+            background-color: var(--dourado);
+        }
+
+        .caso-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .caso-titulo {
+            color: var(--verde);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .aviso-imagens {
+            background-color: #e8f5f0;
+            border-left: 4px solid var(--verde);
+            padding: 1rem;
+            margin-top: 2rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: var(--cinza-escuro);
+            text-align: center;
+        }
+
+        /* DEPOIMENTOS */
+        .depoimentos {
+            background-color: var(--branco);
+        }
+
+        .cards-depoimentos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card-depoimento {
+            background-color: var(--cinza-claro);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--dourado);
+        }
+
+        .depoimento-texto {
+            color: var(--cinza-escuro);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .depoimento-autor {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .depoimento-foto {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--verde);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--branco);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .depoimento-info h4 {
+            color: var(--verde);
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .depoimento-info p {
+            color: var(--cinza-medio);
+            font-size: 0.85rem;
+        }
+
+        /* O QUE VOCÊ RECEBE */
+        .recebe {
+            background-color: var(--verde-claro);
+        }
+
+        .recebe-content {
+            background-color: var(--branco);
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 700px;
+            margin: 2rem auto;
+            border-left: 4px solid var(--dourado);
+        }
+
+        .recebe-content ul {
+            list-style: none;
+            margin-left: 1rem;
+        }
+
+        .recebe-content li {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--cinza-escuro);
+        }
+
+        .recebe-content li::before {
+            content: "✓";
+            color: var(--verde);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.1rem;
+        }
+
+        .acesso-imediato {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--verde);
+            color: var(--verde);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* CARD DE OFERTA */
+        .oferta {
+            background-color: var(--branco);
+        }
+
+        .card-oferta {
+            background: linear-gradient(135deg, var(--verde) 0%, #1f5a35 100%);
+            color: var(--branco);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 600px;
+            margin: 2rem auto;
+            box-shadow: 0 8px 24px rgba(45, 122, 74, 0.3);
+        }
+
+        .card-oferta h3 {
+            color: var(--branco);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-oferta .preco {
+            font-size: 2.5rem;
+            color: var(--dourado);
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-oferta ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+
+        .card-oferta li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .card-oferta li::before {
+            content: "✓";
+            color: var(--dourado);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .card-oferta .cta-primary {
+            background-color: var(--dourado);
+            color: var(--verde);
+            font-size: 1.2rem;
+            padding: 1.2rem 2.5rem;
+            margin: 1.5rem 0 0 0;
+            box-shadow: 0 4px 12px rgba(212, 165, 116, 0.3);
+        }
+
+        .card-oferta .cta-primary:hover {
+            background-color: #e0b88a;
+        }
+
+        .selos {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .selo {
+            background-color: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* FAQ */
+        .faq {
+            background-color: var(--cinza-claro);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .faq-item {
+            background-color: var(--branco);
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .faq-pergunta {
+            background-color: var(--verde-claro);
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+            font-weight: 600;
+            color: var(--verde);
+        }
+
+        .faq-pergunta:hover {
+            background-color: #d4e8e0;
+        }
+
+        .faq-icon {
+            font-size: 1.3rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.ativo .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-resposta {
+            padding: 1.5rem;
+            color: var(--cinza-escuro);
+            display: none;
+            background-color: var(--branco);
+            line-height: 1.6;
+        }
+
+        .faq-item.ativo .faq-resposta {
+            display: block;
+        }
+
+        /* CTA FINAL */
+        .cta-final {
+            background: linear-gradient(135deg, var(--verde-claro) 0%, var(--branco) 100%);
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .cta-final h2 {
+            font-size: 2rem;
+            color: var(--verde);
+            margin-bottom: 1rem;
+        }
+
+        .cta-final p {
+            font-size: 1.1rem;
+            color: var(--cinza-medio);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--cinza-escuro);
+            color: var(--branco);
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .footer-links {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--dourado);
+            text-decoration: none;
+            margin: 0 1rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--branco);
+        }
+
+        .footer-disclaimer {
+            margin-top: 1rem;
+            color: #cccccc;
+            line-height: 1.6;
+        }
+
+        /* STICKY FOOTER MOBILE */
+        .sticky-footer {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--verde);
+            padding: 1rem;
+            z-index: 99;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+        }
+
+        .sticky-footer .cta-primary {
+            width: 100%;
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subheadline {
+                font-size: 1.1rem;
+            }
+
+            .checklist {
+                grid-template-columns: 1fr;
+            }
+
+            .passos {
+                grid-template-columns: 1fr;
+            }
+
+            .cards-beneficios {
+                grid-template-columns: 1fr;
+            }
+
+            .casos {
+                grid-template-columns: 1fr;
+            }
+
+            .cards-depoimentos {
+                grid-template-columns: 1fr;
+            }
+
+            .sticky-footer {
+                display: block;
+            }
+
+            body {
+                padding-bottom: 80px;
+            }
+
+            .cta-final h2 {
+                font-size: 1.5rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 2rem 1rem;
+                min-height: 500px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero .subheadline {
+                font-size: 1rem;
+            }
+
+            .card-oferta {
+                padding: 2rem 1rem;
+            }
+
+            .card-oferta h3 {
+                font-size: 1.5rem;
+            }
+
+            .card-oferta .preco {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">Protocolo Pele Livre</div>
+            <nav>
+                <a href="#beneficios">Benefícios</a>
+                <a href="#transformacoes">Transformações</a>
+                <a href="#faq">Dúvidas</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Recupere a Confiança na Sua Pele</h1>
+            <p class="subheadline">Um método natural e acessível para reduzir acne, manchas e oleosidade, ajudando você a se sentir bem consigo mesmo no dia a dia.</p>
+            
+            <div class="hero-bullets">
+                <div class="bullet">
+                    <span class="bullet-text">Rotina simples e prática que cabe na sua vida</span>
+                </div>
+                <div class="bullet">
+                    <span class="bullet-text">Produtos acessíveis que você encontra facilmente</span>
+                </div>
+                <div class="bullet">
+                    <span class="bullet-text">Guia passo a passo para cuidados efetivos</span>
+                </div>
+            </div>
+
+            <a href="https://pay.kambafy.com/checkout/785fdf06-fbb8-4987-bcf6-5f746b785f79" class="cta-primary buy-button">Começar Agora</a>
+            <span class="cta-microcopy">Acesso imediato • 299 MZN • Para homens e mulheres</span>
+        </div>
+    </section>
+
+    <!-- IDENTIFICAÇÃO -->
+    <section class="identificacao" id="identificacao">
+        <h2>Isso Acontece Contigo?</h2>
+        <p style="text-align: center; color: var(--cinza-medio); margin-bottom: 2rem;">Você não está sozinho. Muitas pessoas enfrentam os mesmos desafios:</p>
+        
+        <div class="checklist">
+            <div class="checklist-item">
+                <span class="checklist-text">Evita sair em fotos ou prefere não aparecer</span>
+            </div>
+            <div class="checklist-item">
+                <span class="checklist-text">Sente desconforto em ambientes sociais</span>
+            </div>
+            <div class="checklist-item">
+                <span class="checklist-text">Gasta muito com produtos sem resultado</span>
+            </div>
+            <div class="checklist-item">
+                <span class="checklist-text">Não sabe por onde começar a cuidar da pele</span>
+            </div>
+            <div class="checklist-item">
+                <span class="checklist-text">Acorda e a primeira coisa é se preocupar com acne</span>
+            </div>
+            <div class="checklist-item">
+                <span class="checklist-text">Já tentou vários produtos e nada funcionou</span>
+            </div>
+            <div class="checklist-item">
+                <span class="checklist-text">Sente insegurança no trabalho ou na escola</span>
+            </div>
+            <div class="checklist-item">
+                <span class="checklist-text">Quer uma solução simples e sem complicações</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- O QUE É O PROTOCOLO -->
+    <section id="protocolo">
+        <h2>O Que é o Protocolo Pele Livre?</h2>
+        <p style="text-align: center; color: var(--cinza-medio); margin-bottom: 2rem;">Um guia educativo e prático que te ensina como cuidar da sua pele de forma natural e acessível.</p>
+        
+        <div class="protocolo-content">
+            <h3>Você Recebe:</h3>
+            <ul>
+                <li><strong>Guia Completo (eBook):</strong> Entenda como funciona a pele e por que acne e manchas aparecem</li>
+                <li><strong>Rotina Diária Passo a Passo:</strong> Simples, prática e que leva menos de 10 minutos</li>
+                <li><strong>Lista de Produtos Acessíveis:</strong> Recomendações que você encontra em farmácias comuns</li>
+                <li><strong>Bônus Exclusivos:</strong> Checklist semanal, guia de hábitos e lista de compras</li>
+            </ul>
+        </div>
+
+        <div class="aviso">
+            <strong>⚠️ Importante:</strong> Este protocolo é educativo e de autocuidado. Resultados variam de pessoa para pessoa. Não substitui orientação de dermatologista. Se tiver dúvidas sobre sua pele, consulte um profissional.
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona">
+        <h2>Como Funciona: 3 Passos Simples</h2>
+        
+        <div class="passos">
+            <div class="passo">
+                <div class="passo-numero">1</div>
+                <h4>Limpar</h4>
+                <p>Remova impurezas e óleo com um limpador suave, preparando a pele para os próximos passos.</p>
+            </div>
+            <div class="passo">
+                <div class="passo-numero">2</div>
+                <h4>Tratar</h4>
+                <p>Aplique produtos específicos para reduzir acne, manchas e oleosidade de forma eficaz.</p>
+            </div>
+            <div class="passo">
+                <div class="passo-numero">3</div>
+                <h4>Proteger & Manter</h4>
+                <p>Hidrate e proteja sua pele com produtos adequados para manter os resultados.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFÍCIOS -->
+    <section id="beneficios">
+        <h2>Benefícios do Protocolo</h2>
+        
+        <div class="cards-beneficios">
+            <div class="card-beneficio">
+                <div class="card-beneficio-icon">🌿</div>
+                <h4>Pele Mais Uniforme</h4>
+                <p>Redução gradual de manchas e tom de pele mais consistente.</p>
+            </div>
+            <div class="card-beneficio">
+                <div class="card-beneficio-icon">💧</div>
+                <h4>Menos Oleosidade</h4>
+                <p>Controle do brilho excessivo e pele mais equilibrada ao longo do dia.</p>
+            </div>
+            <div class="card-beneficio">
+                <div class="card-beneficio-icon">✨</div>
+                <h4>Menos Inflamações</h4>
+                <p>Redução de acne e irritações com uma rotina adequada.</p>
+            </div>
+            <div class="card-beneficio">
+                <div class="card-beneficio-icon">⏱️</div>
+                <h4>Rotina Simples</h4>
+                <p>Menos de 10 minutos por dia, fácil de manter consistentemente.</p>
+            </div>
+            <div class="card-beneficio">
+                <div class="card-beneficio-icon">🧘</div>
+                <h4>Autocuidado</h4>
+                <p>Momento para cuidar de si mesmo e reforçar a autoestima diariamente.</p>
+            </div>
+            <div class="card-beneficio">
+                <div class="card-beneficio-icon">😊</div>
+                <h4>Confiança Renovada</h4>
+                <p>Sinta-se bem consigo mesmo e enfrente o dia com segurança.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRANSFORMAÇÕES -->
+    <section class="transformacoes" id="transformacoes">
+        <h2>Transformações Possíveis</h2>
+        <p style="text-align: center; color: var(--cinza-medio); margin-bottom: 2rem;">Veja exemplos de como o protocolo pode ajudar na melhoria da pele:</p>
+        
+        <div class="casos">
+            <div class="caso">
+                <div class="caso-imagens">
+                    <div class="caso-imagem">
+                        <div class="caso-label">ANTES</div>
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663365078297/rTdIUtdjkvVFhVaW.jpg" alt="Antes - Redução de Acne">
+                    </div>
+                    <div class="caso-imagem">
+                        <div class="caso-label depois">DEPOIS</div>
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663365078297/hZxGLKMyOEzHPBTu.jpg" alt="Depois - Redução de Acne">
+                    </div>
+                </div>
+                <div class="caso-info">
+                    <div class="caso-titulo">Caso 1: Redução de Acne</div>
+                    <p style="font-size: 0.9rem; color: var(--cinza-medio);">Pele com menos inflamações e acne controlada</p>
+                </div>
+            </div>
+
+            <div class="caso">
+                <div class="caso-imagens">
+                    <div class="caso-imagem">
+                        <div class="caso-label">ANTES</div>
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663365078297/VnWhbchLgJifwMYv.jpg" alt="Antes - Manchas Reduzidas">
+                    </div>
+                    <div class="caso-imagem">
+                        <div class="caso-label depois">DEPOIS</div>
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663365078297/IbLycBLneqvBgOkf.jpg" alt="Depois - Manchas Reduzidas">
+                    </div>
+                </div>
+                <div class="caso-info">
+                    <div class="caso-titulo">Caso 2: Manchas Reduzidas</div>
+                    <p style="font-size: 0.9rem; color: var(--cinza-medio);">Tom de pele mais uniforme e manchas menos visíveis</p>
+                </div>
+            </div>
+
+            <div class="caso">
+                <div class="caso-imagens">
+                    <div class="caso-imagem">
+                        <div class="caso-label">ANTES</div>
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663365078297/FCYbVQqYeKqEqzJZ.jpg" alt="Antes - Pele Equilibrada">
+                    </div>
+                    <div class="caso-imagem">
+                        <div class="caso-label depois">DEPOIS</div>
+                        <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310519663365078297/NcqOcEcMVRnzRwAF.jpg" alt="Depois - Pele Equilibrada">
+                    </div>
+                </div>
+                <div class="caso-info">
+                    <div class="caso-titulo">Caso 3: Pele Equilibrada</div>
+                    <p style="font-size: 0.9rem; color: var(--cinza-medio);">Menos oleosidade e pele mais saudável</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="aviso-imagens">
+            <strong>ℹ️ Imagens ilustrativas geradas por IA</strong> para representar possíveis melhorias. Não são fotos reais de clientes. Resultados variam de pessoa para pessoa.
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="depoimentos">
+        <h2>O Que as Pessoas Dizem</h2>
+        
+        <div class="cards-depoimentos">
+            <div class="card-depoimento">
+                <p class="depoimento-texto">"Finalmente encontrei uma rotina que funciona! Minha pele melhorou muito e agora me sinto confiante de novo."</p>
+                <div class="depoimento-autor">
+                    <div class="depoimento-foto">M</div>
+                    <div class="depoimento-info">
+                        <h4>Marina Silva</h4>
+                        <p>26 anos, Maputo</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-depoimento">
+                <p class="depoimento-texto">"O guia é muito claro e os produtos recomendados são acessíveis. Meu acne diminuiu bastante em poucas semanas."</p>
+                <div class="depoimento-autor">
+                    <div class="depoimento-foto">C</div>
+                    <div class="depoimento-info">
+                        <h4>Carlos Mendes</h4>
+                        <p>32 anos, Beira</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-depoimento">
+                <p class="depoimento-texto">"Aprendi como cuidar da minha pele de verdade. Não é complicado e os resultados falam por si."</p>
+                <div class="depoimento-autor">
+                    <div class="depoimento-foto">A</div>
+                    <div class="depoimento-info">
+                        <h4>Ana Costa</h4>
+                        <p>29 anos, Inhambane</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-depoimento">
+                <p class="depoimento-texto">"Minha rotina ficou simples e minha pele agradeceu. Recomendo para quem quer mudar!"</p>
+                <div class="depoimento-autor">
+                    <div class="depoimento-foto">J</div>
+                    <div class="depoimento-info">
+                        <h4>João Ferreira</h4>
+                        <p>27 anos, Nampula</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-depoimento">
+                <p class="depoimento-texto">"Não acreditava que conseguiria reduzir minhas manchas, mas o protocolo realmente funciona!"</p>
+                <div class="depoimento-autor">
+                    <div class="depoimento-foto">L</div>
+                    <div class="depoimento-info">
+                        <h4>Lucia Neves</h4>
+                        <p>31 anos, Quelimane</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-depoimento">
+                <p class="depoimento-texto">"Finalmente tenho confiança para sair sem me preocupar com minha pele. Muito obrigado!"</p>
+                <div class="depoimento-autor">
+                    <div class="depoimento-foto">R</div>
+                    <div class="depoimento-info">
+                        <h4>Rafael Dias</h4>
+                        <p>24 anos, Gaza</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O QUE VOCÊ RECEBE -->
+    <section class="recebe">
+        <h2>O Que Você Recebe?</h2>
+        
+        <div class="recebe-content">
+            <h3>Acesso Completo ao Protocolo Pele Livre:</h3>
+            <ul>
+                <li><strong>Guia Completo (eBook):</strong> Tudo que você precisa saber sobre cuidados com a pele</li>
+                <li><strong>Rotina Diária Passo a Passo:</strong> Instruções claras e fáceis de seguir</li>
+                <li><strong>Lista de Produtos Acessíveis:</strong> Recomendações de produtos que você encontra em farmácias</li>
+                <li><strong>Checklist Semanal:</strong> Para acompanhar seu progresso</li>
+                <li><strong>Guia de Hábitos:</strong> Dicas extras para potencializar resultados</li>
+                <li><strong>Lista de Compras Organizada:</strong> Saiba exatamente o que comprar</li>
+            </ul>
+            <div class="acesso-imediato">✓ Acesso Imediato ao Receber</div>
+        </div>
+    </section>
+
+    <!-- CARD DE OFERTA -->
+    <section class="oferta">
+        <div class="card-oferta">
+            <h3>Protocolo Pele Livre</h3>
+            <div class="preco">299 MZN</div>
+            <ul>
+                <li>Guia completo em PDF</li>
+                <li>Rotina passo a passo</li>
+                <li>Lista de produtos acessíveis</li>
+                <li>Bônus exclusivos</li>
+                <li>Acesso vitalício</li>
+            </ul>
+            <a href="https://pay.kambafy.com/checkout/785fdf06-fbb8-4987-bcf6-5f746b785f79" class="cta-primary buy-button">Comprar Agora</a>
+            <div class="selos">
+                <div class="selo">🔒 Compra Segura</div>
+                <div class="selo">⚡ Acesso Imediato</div>
+                <div class="selo">✓ Garantia Plataforma</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <h2>Dúvidas Frequentes</h2>
+        
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-pergunta">
+                    <span>Este protocolo serve para homens também?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-resposta">
+                    Sim! O Protocolo Pele Livre foi desenvolvido para homens e mulheres. Os princípios de limpeza, tratamento e proteção funcionam para todos os tipos de pele e gênero.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-pergunta">
+                    <span>Funciona para pele sensível?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-resposta">
+                    O protocolo inclui orientações para diferentes tipos de pele, incluindo sensível. Você aprenderá a adaptar a rotina conforme sua pele. Se tiver alergias conhecidas, consulte um dermatologista antes de começar.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-pergunta">
+                    <span>Quanto tempo leva a rotina diária?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-resposta">
+                    A rotina foi desenvolvida para levar menos de 10 minutos por dia (manhã e noite). É simples e prática para caber na sua vida.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-pergunta">
+                    <span>Posso combinar com meus produtos atuais?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-resposta">
+                    Sim, você pode adaptar o protocolo com produtos que já usa. O guia ensina como combinar produtos de forma segura e eficaz para sua rotina.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-pergunta">
+                    <span>Quando vou ver resultados?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-resposta">
+                    Resultados variam de pessoa para pessoa. Geralmente, as pessoas começam a notar melhorias em 2 a 4 semanas de uso consistente. Paciência e consistência são chave.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-pergunta">
+                    <span>Os produtos recomendados são realmente acessíveis?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-resposta">
+                    Sim! Todos os produtos recomendados são encontrados em farmácias comuns e têm preços acessíveis. O objetivo é oferecer uma solução prática e econômica.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-pergunta">
+                    <span>Preciso de receita médica para os produtos?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-resposta">
+                    A maioria dos produtos recomendados não precisa de receita. São produtos de venda livre em farmácias. Se tiver dúvidas específicas, o farmacêutico pode orientar.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-pergunta">
+                    <span>Há garantia ou reembolso?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-resposta">
+                    A compra é protegida conforme as políticas da plataforma de pagamento Kambafy. Consulte os termos de compra para detalhes sobre garantia e reembolso.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-pergunta">
+                    <span>Como recebo o acesso ao protocolo?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-resposta">
+                    Após a compra, você receberá acesso imediato ao guia em PDF e a todos os materiais via email. Você pode baixar e acessar sempre que precisar.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-pergunta">
+                    <span>Isso substitui uma consulta com dermatologista?</span>
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-resposta">
+                    Não. Este é um protocolo educativo de autocuidado. Se você tiver problemas de pele graves ou específicos, consulte um dermatologista. O protocolo complementa, não substitui, orientação profissional.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-final">
+        <h2>Você Não Precisa Esconder o Seu Rosto</h2>
+        <p>Comece sua jornada para uma pele mais saudável e confiança renovada. O Protocolo Pele Livre te mostra o caminho.</p>
+        <a href="https://pay.kambafy.com/checkout/785fdf06-fbb8-4987-bcf6-5f746b785f79" class="cta-primary buy-button">Começar Agora • 299 MZN</a>
+    </section>
+
+    <!-- STICKY FOOTER (Mobile) -->
+    <div class="sticky-footer">
+        <a href="https://pay.kambafy.com/checkout/785fdf06-fbb8-4987-bcf6-5f746b785f79" class="cta-primary buy-button">Comprar agora • 299 MZN</a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-links">
+            <a href="#termos">Termos de Uso</a>
+            <a href="#privacidade">Política de Privacidade</a>
+            <a href="#contato">Contato</a>
+        </div>
+        <div class="footer-disclaimer">
+            <p><strong>Aviso Educacional:</strong> O Protocolo Pele Livre é um guia educativo de autocuidado. Resultados variam de pessoa para pessoa e dependem de consistência e tipo de pele. Não fazemos promessas de cura garantida. Este protocolo não substitui orientação de um dermatologista. Se você tiver problemas de pele graves ou específicos, consulte um profissional de saúde.</p>
+            <p style="margin-top: 1rem;">© 2026 Protocolo Pele Livre. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const pergunta = item.querySelector('.faq-pergunta');
+            pergunta.addEventListener('click', () => {
+                // Fechar outros itens
+                faqItems.forEach(other => {
+                    if (other !== item) {
+                        other.classList.remove('ativo');
+                    }
+                });
+                // Toggle item atual
+                item.classList.toggle('ativo');
+            });
+        });
+
+        // Facebook Pixel - InitiateCheckout
+        const buyButtons = document.querySelectorAll('.buy-button');
+        buyButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                // Disparar evento do Facebook Pixel
+                if (typeof fbq !== 'undefined') {
+                    fbq('track', 'InitiateCheckout');
+                }
+            });
+        });
+
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
